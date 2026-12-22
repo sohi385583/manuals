@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,9 +9,12 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- Navigation -->
@@ -32,16 +36,15 @@
     <!-- Main Content -->
     <div class="container">
         <div class="manual-layout">
-            
+
             <!-- Sidebar (TOC) -->
             <aside class="toc-sidebar">
                 <h4>目次</h4>
                 <ul>
-                    <li><a href="#overview">1. 概要・用語整理</a></li>
-                    <li><a href="#setup">2. リポジトリの準備</a></li>
-                    <li><a href="#daily-flow">3. 日常のコマンド例</a></li>
-                    <li><a href="#branch-ops">4. ブランチ操作コマンド例</a></li>
-                    <li><a href="#trouble">5. トラブル解決コマンド例</a></li>
+                    <li><a href="#setup">1. リポジトリの複製 (Clone)</a></li>
+                    <li><a href="#daily-flow">2. 日常の変更操作と同期</a></li>
+                    <li><a href="#branch-ops">3. ブランチの作成と管理</a></li>
+                    <li><a href="#trouble">4. 変更の取り消し・やり直し</a></li>
                 </ul>
             </aside>
 
@@ -52,24 +55,14 @@
                     カテゴリー: Version Control | 最終更新: 2026年7月25日
                 </div>
 
-                <section id="overview">
-                    <h2>1. 概要・用語整理</h2>
-                    <p>Gitはファイルの変更履歴を記録するバージョン管理システムであり、GitHubはチームや個人でソースコードを共有・管理するためのWebサービスです。</p>
-                    <ul>
-                        <li><strong>ローカルリポジトリ</strong>: 自分のPC内にある作業用リポジトリ</li>
-                        <li><strong>リモートリポジトリ</strong>: GitHub上にある共有リポジトリ（デフォルト名は <code>origin</code>）</li>
-                        <li><strong>コミット (Commit)</strong>: ファイルの変更履歴を保存する単位</li>
-                        <li><strong>プッシュ (Push)</strong>: ローカルのコミットをGitHubへ送信・反映する操作</li>
-                        <li><strong>プル (Pull)</strong>: GitHubの最新状態を取得し、ローカルに統合する操作</li>
-                    </ul>
-                </section>
-
                 <section id="setup">
-                    <h2>2. リポジトリの準備</h2>
-                    
-                    <h3>git clone <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（リポジトリの複製）</span></h3>
-                    <p>GitHub上の既存リポジトリをローカルPCにダウンロードして複製します。</p>
-<pre><code># 指定したURLのリポジトリをカレントディレクトリに複製
+                    <h2>1. リポジトリの複製 (Clone)</h2>
+
+                    <h3>git clone <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（リモートリポジトリのローカルコピー作成）</span>
+                    </h3>
+                    <p>GitHub上にある既存リポジトリをローカルPCにダウンロードして複製します。</p>
+                    <pre><code># 指定したURLのリポジトリをカレントディレクトリに複製
 git clone &lt;リポジトリのURL&gt;
 
 # 現在のディレクトリ内に直接複製する場合（ディレクトリが空である必要があります）
@@ -77,59 +70,75 @@ git clone &lt;リポジトリのURL&gt; .</code></pre>
                 </section>
 
                 <section id="daily-flow">
-                    <h2>3. 日常のコマンド例</h2>
+                    <h2>2. 日常の変更操作と同期</h2>
 
-                    <h3>git status <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（状態確認）</span></h3>
-                    <p>現在編集されたファイルや、新規作成されて追跡されていないファイルの状態を確認します。</p>
-<pre><code>git status</code></pre>
+                    <h3>状態の確認</h3>
+                    <p>どのファイルが編集されたか、あるいは追跡対象外かを調べます。</p>
+                    <pre><code># 現在のワークスペースの状態を表示
+git status</code></pre>
 
-                    <h3>git add <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ステージング）</span></h3>
-                    <p>変更したファイルのうち、コミットに含めるものを選択（ステージ）します。</p>
-<pre><code># 特定のファイルをステージング
+                    <h3>ステージングとコミット <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（変更の記録）</span>
+                    </h3>
+                    <p>変更ファイルをステージエリアに登録し、メッセージを付与して履歴をローカルに記録します。</p>
+                    <pre><code># 特定のファイルをステージング
 git add path/to/file.html
 
 # 変更または新規作成されたすべてのファイルを一括でステージング
-git add .</code></pre>
+git add .
 
-                    <h3>git commit <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（コミット）</span></h3>
-                    <p>ステージングされた変更に対してメッセージを付け、ローカルリポジトリに履歴として記録します。</p>
-<pre><code>git commit -m "feat: 〇〇機能の追加"</code></pre>
+# メッセージを添えてコミットを記録
+git commit -m "feat: 〇〇機能の追加"</code></pre>
 
-                    <h3>git pull <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（最新状態の取得・統合）</span></h3>
-                    <p>GitHub（リモートリポジトリ）の最新状態を取得し、現在作業中のローカルブランチに自動でマージ（統合）します。</p>
-<pre><code># originリモートの指定したブランチから最新状態を取得してマージ
+                    <h3>リモートリポジトリとの同期（プッシュ / プル）</h3>
+                    <p>ローカルとGitHub（リモート）の間で変更履歴を双方向に同期します。</p>
+
+                    <h4>【pull】リモートから最新の履歴を取り込む</h4>
+                    <pre><code># 指定ブランチの最新履歴を取得して現在のローカルブランチに自動統合（マージ）
 git pull origin &lt;ブランチ名&gt;
 
 # 例: mainブランチの最新状態を取り込む
 git pull origin main</code></pre>
 
-                    <h3>git push <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（リモートへの送信）</span></h3>
-                    <p>ローカルリポジトリで記録したコミットを、GitHub（リモートリポジトリ）に送信して反映します。</p>
-<pre><code># 指定したブランチへ変更を送信
+                    <h4>【push】ローカルの履歴をリモートへ送信する</h4>
+                    <pre><code># 1. 通常のプッシュ（ローカルのコミット履歴をリモートに送信）
 git push origin &lt;ブランチ名&gt;
 
-# 例: mainブランチにプッシュする
-git push origin main</code></pre>
+# 2. 新規ブランチの初回プッシュ（-u オプションで上流ブランチを設定）
+# 次回以降は git push または git pull だけで対象ブランチと同期できるようになります
+git push -u origin &lt;ブランチ名&gt;
+
+# 3. 強制プッシュ（※コンフリクトを無視して強制上書きするため、共同開発時は要注意）
+git push -f origin &lt;ブランチ名&gt;</code></pre>
 
                     <div class="callout">
-                        <p><strong>注意:</strong> 他の人と共同開発を行っている場合は、作業前に必ず <code>git pull</code> を実行して最新のコードを取り込んでから開発を進めるようにしましょう。</p>
+                        <p><strong>注意:</strong> コンフリクトを防ぐため、他のメンバーと共有されているブランチで作業を開始する際は、まず
+                            <code>git pull</code> を実行する習慣をつけましょう。
+                        </p>
                     </div>
                 </section>
 
                 <section id="branch-ops">
-                    <h2>4. ブランチ操作コマンド例</h2>
+                    <h2>3. ブランチの作成と管理</h2>
 
-                    <h3>git branch <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ブランチの一覧・確認）</span></h3>
-                    <p>現在存在するローカルブランチおよびリモートブランチの一覧を確認します。</p>
-<pre><code># ローカルブランチの一覧を表示（現在選択されているブランチには * が付きます）
+                    <h3>git branch <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ブランチの一覧確認・削除）</span>
+                    </h3>
+                    <p>ブランチの確認や不要になったブランチの削除を行います。</p>
+                    <pre><code># ローカルブランチの一覧を表示（現在選択されているブランチには * が付きます）
 git branch
 
 # リモートブランチを含むすべてのブランチを表示
-git branch -a</code></pre>
+git branch -a
 
-                    <h3>git switch / git checkout <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ブランチの切り替え・新規作成）</span></h3>
-                    <p>作業するブランチを切り替えます。または、新しくブランチを作成してそこに切り替えます。</p>
-<pre><code># 既存のブランチへ切り替える
+# 不要になったローカルブランチを削除する
+git branch -d &lt;ブランチ名&gt;</code></pre>
+
+                    <h3>git switch / git checkout <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ブランチの切り替えと新規作成）</span>
+                    </h3>
+                    <p>作業するブランチの切り替え、または新規作成を同時に行います。</p>
+                    <pre><code># 既存のブランチへ切り替える
 git switch &lt;ブランチ名&gt;
 # （従来のコマンド表記）
 git checkout &lt;ブランチ名&gt;
@@ -141,19 +150,33 @@ git checkout -b &lt;新しいブランチ名&gt;</code></pre>
                 </section>
 
                 <section id="trouble">
-                    <h2>5. トラブル解決コマンド例</h2>
+                    <h2>4. 変更の取り消し・やり直し</h2>
 
-                    <h3>git commit --amend <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（直前コミットの修正）</span></h3>
-                    <p>直前に行ったコミットのメッセージを修正します。また、ステージングされた変更を直前のコミットに追加することもできます。</p>
-<pre><code>git commit --amend -m "修正後の正しいコミットメッセージ"</code></pre>
+                    <h3>git commit --amend <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（直前のコミットメッセージ修正）</span>
+                    </h3>
+                    <p>直前に行ったローカルコミットのメッセージを上書き修正します。ステージングされた変更を追加することも可能です。</p>
+                    <pre><code>git commit --amend -m "修正後の正しいコミットメッセージ"</code></pre>
 
-                    <h3>git restore <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（変更の取り消し）</span></h3>
-                    <p>誤って変更してしまったファイルを元に戻したり、ステージングしたファイルを取り消したりします。</p>
-<pre><code># ステージングしたファイルを取り消す（ワークスペース内のファイルの編集内容は維持）
+                    <h3>git restore <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ファイルの変更を取り消す）</span>
+                    </h3>
+                    <p>誤って編集したファイルの中身を元に戻したり、ステージングしたファイルを取り消したりします。</p>
+                    <pre><code># ステージングしたファイルを取り消す（ファイル内の編集内容は保持されます）
 git restore --staged &lt;ファイル名&gt;
 
-# ファイルの編集内容自体を破棄して、直前のコミット時の状態に戻す（元に戻せないので注意）
+# ファイルの編集内容自体を破棄して、直前コミットの状態に完全に戻す（※元に戻せません）
 git restore &lt;ファイル名&gt;</code></pre>
+
+                    <h3>git reset <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（コミット履歴の取り消し）</span>
+                    </h3>
+                    <p>コミットした履歴自体を過去にさかのぼって取り消します。</p>
+                    <pre><code># ワークスペースのファイルを保持したまま、コミット履歴だけを1つ手前に戻す
+git reset --soft HEAD~1
+
+# コミット履歴、ステージング、およびファイルの編集内容をすべて完全に1つ手前の状態に破棄して戻す
+git reset --hard HEAD~1</code></pre>
                 </section>
             </main>
         </div>
@@ -168,4 +191,5 @@ git restore &lt;ファイル名&gt;</code></pre>
 
     <script src="script.js"></script>
 </body>
+
 </html>

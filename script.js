@@ -29,4 +29,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         reveals.forEach(el => observer.observe(el));
     }
+
+    // Hide Header on Scroll Down, Show on Scroll Up
+    const headerNav = document.querySelector('nav');
+    if (headerNav) {
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            const isMobileMenuOpen = nav && nav.classList.contains('nav-active');
+
+            if (isMobileMenuOpen || currentScrollY <= 80) {
+                headerNav.classList.remove('nav-hidden');
+            } else if (currentScrollY > lastScrollY) {
+                headerNav.classList.add('nav-hidden');
+            } else {
+                headerNav.classList.remove('nav-hidden');
+            }
+            lastScrollY = currentScrollY;
+        }, { passive: true });
+    }
 });

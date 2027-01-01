@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git / GitHub 実践マニュアル - Dev Manuals</title>
-    <meta name="description" content="Git/GitHubのよく使う操作手順（add→commit→push等）、基本コマンド、ブランチ運用、取り消し・stash、.gitignore・パッチ管理、Issue/PR・gh CLIまでを1ページにまとめた実践マニュアル。">
+    <title>Git / GitHub メモ - Dev Manuals</title>
+    <meta name="description"
+        content="Git/GitHubのよく使う操作手順（add→commit→push等）、基本コマンド、ブランチ運用、取り消し・stash、.gitignore・パッチ管理、Issue/PR・gh CLIまでを1ページにまとめた実践マニュアル。">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,8 +44,9 @@
             <aside class="toc-sidebar">
                 <h4>目次</h4>
                 <ul>
+                    <li><a href="#overview">1. Git / GitHub とは</a></li>
                     <li>
-                        <a href="#workflows">1. よく使う操作手順</a>
+                        <a href="#workflows">2. よく使う操作手順</a>
                         <ul class="toc-sub">
                             <li><a href="#wf-push">変更を保存して push</a></li>
                             <li><a href="#wf-pull">pull してから作業</a></li>
@@ -54,7 +56,7 @@
                         </ul>
                     </li>
                     <li>
-                        <a href="#basic-commands">2. 基本コマンド</a>
+                        <a href="#basic-commands">3. 基本コマンド</a>
                         <ul class="toc-sub">
                             <li><a href="#cmd-clone">git clone</a></li>
                             <li><a href="#cmd-status">git status</a></li>
@@ -63,14 +65,14 @@
                         </ul>
                     </li>
                     <li>
-                        <a href="#branch-ops">3. ブランチ操作</a>
+                        <a href="#branch-ops">4. ブランチ操作</a>
                         <ul class="toc-sub">
                             <li><a href="#cmd-branch">git branch</a></li>
                             <li><a href="#cmd-switch">git switch</a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="#undo-stash">4. 取り消し・一時退避</a>
+                        <a href="#undo-stash">5. 取り消し・一時退避</a>
                         <ul class="toc-sub">
                             <li><a href="#cmd-restore">git restore</a></li>
                             <li><a href="#cmd-reset">git reset</a></li>
@@ -78,7 +80,7 @@
                         </ul>
                     </li>
                     <li>
-                        <a href="#staging-patch">5. ステージング・.gitignore・パッチ</a>
+                        <a href="#staging-patch">6. ステージング・.gitignore・パッチ</a>
                         <ul class="toc-sub">
                             <li><a href="#three-areas">3つの領域</a></li>
                             <li><a href="#cmd-diff">git diff / add -p</a></li>
@@ -87,33 +89,43 @@
                         </ul>
                     </li>
                     <li>
-                        <a href="#issue-pr">6. Issue・PR・GitHub CLI</a>
+                        <a href="#issue-pr">7. Issue・PR・GitHub CLI</a>
                         <ul class="toc-sub">
                             <li><a href="#issue-link">Issue と PR の紐づけ</a></li>
                             <li><a href="#merge-types">3つのマージ方法</a></li>
                             <li><a href="#gh-cli">gh CLI コマンド</a></li>
                         </ul>
                     </li>
-                    <li><a href="#cheatsheet">7. 逆引き早見表</a></li>
+                    <li><a href="#cheatsheet">8. 逆引き早見表</a></li>
                 </ul>
             </aside>
 
             <!-- Article Body -->
             <main class="article-content">
-                <h1>Git / GitHub 実践マニュアル</h1>
+                <h1>Git / GitHub メモ</h1>
                 <div class="article-meta">
                     カテゴリー: Version Control | 最終更新: 2027年1月1日
                 </div>
 
-                <p>日常の Git / GitHub 操作を迷わず行えるように、<strong>よくやる処理の手順（ワークフロー）</strong>から、基本コマンド、ブランチ管理、取り消し・退避、<code>.gitignore</code>、Issue / PR までを1ページにまとめています。</p>
+                <!-- SECTION 1: OVERVIEW -->
+                <section id="overview">
+                    <h2>1. Git / GitHub とは</h2>
+                    <p>Git と GitHub は、ファイルの変更履歴を管理し、安全に開発を進めるためのツールとサービスです。</p>
+                    <ul>
+                        <li><strong>Git</strong>:
+                            ローカル環境（手元のPC）でファイルの変更履歴を記録・管理するバージョン管理システムです。過去の状態への復元や、ブランチを使った並行作業ができます。</li>
+                        <li><strong>GitHub</strong>: Git で管理しているリポジトリをオンライン上で保管・共有するホスティングサービスです。複数端末での同期、Issue
+                            による課題管理、Pull Request によるレビュー、GitHub Pages でのWeb公開などが行えます。</li>
+                    </ul>
+                </section>
 
-                <!-- SECTION 1: WORKFLOWS -->
+                <!-- SECTION 2: WORKFLOWS -->
                 <section id="workflows">
-                    <h2>1. よく使う操作手順（ワークフロー集）</h2>
-                    <p>まずは「やりたいこと別の定番手順」です。上から順番にコマンドを実行します。</p>
+                    <h2>2. よく使う操作手順</h2>
+                    <p>用途別の基本的な手順です。</p>
 
-                    <h3 id="wf-push">① 変更を保存して GitHub に上げる（最もよく使う手順）</h3>
-                    <p>ファイルを編集した後、変更を確定して GitHub に反映する基本の流れです。</p>
+                    <h3 id="wf-push">① 変更を保存して GitHub に反映する</h3>
+                    <p>ファイルを編集した後、変更をコミットして GitHub に送信する手順です。</p>
                     <pre><code># 1. 変更されたファイルを確認
 git status
 
@@ -127,7 +139,7 @@ git commit -m "Add site favicon"
 git push</code></pre>
 
                     <h3 id="wf-pull">② 最新の状態を取り込んでから作業を始める</h3>
-                    <p>別のPCや他のメンバーが変更を push している可能性があるときは、作業前に最新を取得します。</p>
+                    <p>他の端末やメンバーが変更を push している可能性がある場合は、作業前に最新を取得します。</p>
                     <pre><code># 1. リモートの最新を取り込む
 git pull origin main
 
@@ -140,7 +152,7 @@ git commit -m "Update manual"
 git push</code></pre>
 
                     <h3 id="wf-branch-pr">③ 新しいブランチを作って変更し、Pull Request を出す</h3>
-                    <p><code>main</code> を直接触らずに機能追加や修正を行うときの標準フローです。</p>
+                    <p><code>main</code> ブランチを直接変更せず、別ブランチで作業して Pull Request を作成する手順です。</p>
                     <pre><code># 1. main を最新にしてから新しいブランチを作成・移動
 git switch main
 git pull origin main
@@ -157,7 +169,7 @@ git push -u origin feat/add-search
 gh pr create --fill</code></pre>
 
                     <h3 id="wf-stash">④ 作業途中の変更を一時退避して別ブランチへ移る</h3>
-                    <p>まだコミットしたくない編集がある状態で、急ぎの修正などに切り替えるときの手順です。</p>
+                    <p>未コミットの変更がある状態で別ブランチへ切り替える場合の手順です。</p>
                     <pre><code># 1. 未追跡ファイルも含めて一時退避
 git stash -u
 
@@ -179,11 +191,12 @@ git commit --amend -m "修正後のメッセージ"
 git reset --soft HEAD~1</code></pre>
                 </section>
 
-                <!-- SECTION 2: BASIC COMMANDS -->
+                <!-- SECTION 3: BASIC COMMANDS -->
                 <section id="basic-commands">
-                    <h2>2. 基本コマンド</h2>
+                    <h2>3. 基本コマンド</h2>
 
-                    <h3 id="cmd-clone">git clone <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（リポジトリの複製）</span></h3>
+                    <h3 id="cmd-clone">git clone <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（リポジトリの複製）</span></h3>
                     <p>GitHub 上にあるリポジトリをローカルPCにダウンロードします。</p>
                     <pre><code># 指定したURLのリポジトリを複製
 git clone &lt;リポジトリのURL&gt;
@@ -191,7 +204,8 @@ git clone &lt;リポジトリのURL&gt;
 # 現在の空ディレクトリ内に直接複製
 git clone &lt;リポジトリのURL&gt; .</code></pre>
 
-                    <h3 id="cmd-status">git status <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（状態の確認）</span></h3>
+                    <h3 id="cmd-status">git status <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（状態の確認）</span></h3>
                     <p>編集されたファイルや未追跡ファイルを確認します。</p>
                     <pre><code># 詳細表示
 git status
@@ -199,7 +213,9 @@ git status
 # コンパクトなショート表示（左:ステージ状態 / 右:作業ツリー状態）
 git status -s</code></pre>
 
-                    <h3 id="cmd-add-commit">git add / git commit <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ステージングと記録）</span></h3>
+                    <h3 id="cmd-add-commit">git add / git commit <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ステージングと記録）</span>
+                    </h3>
                     <pre><code># 特定のファイルだけステージング
 git add path/to/file.html
 
@@ -209,24 +225,26 @@ git add .
 # コミットを記録
 git commit -m "feat: 〇〇機能の追加"</code></pre>
 
-                    <h3 id="cmd-pull-push">git pull / git push <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（リモートとの同期）</span></h3>
+                    <h3 id="cmd-pull-push">git pull / git push <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（リモートとの同期）</span></h3>
                     <pre><code># リモートの最新履歴を取り込む
 git pull origin main
 
 # ローカルの履歴をリモートに送信
 git push origin main
 
-# 初回プッシュ（-u を付けると次回から git push だけでOK）
+# 初回プッシュ（-u を指定すると次回以降は git push のみで実行可能）
 git push -u origin &lt;ブランチ名&gt;</code></pre>
 
                     <div class="callout">
-                        <p><strong>注意:</strong> 共同開発や複数端末で作業する場合は、編集を始める前に <code>git pull</code> で最新を取り込む習慣をつけるとコンフリクトを防げます。</p>
+                        <p><strong>注意:</strong> 共同開発や複数端末で作業する場合は、編集前に <code>git pull</code>
+                            で最新を取得しておくとコンフリクトを防げます。</p>
                     </div>
                 </section>
 
-                <!-- SECTION 3: BRANCH OPS -->
+                <!-- SECTION 4: BRANCH OPS -->
                 <section id="branch-ops">
-                    <h2>3. ブランチ操作</h2>
+                    <h2>4. ブランチ操作</h2>
 
                     <h3 id="cmd-branch">ブランチの一覧確認・削除 (git branch)</h3>
                     <pre><code># ローカルブランチの一覧（現在のブランチに * が付く）
@@ -246,25 +264,30 @@ git switch &lt;ブランチ名&gt;
 git switch -c &lt;新しいブランチ名&gt;</code></pre>
                 </section>
 
-                <!-- SECTION 4: UNDO & STASH -->
+                <!-- SECTION 5: UNDO & STASH -->
                 <section id="undo-stash">
-                    <h2>4. 取り消し・一時退避</h2>
+                    <h2>5. 取り消し・一時退避</h2>
 
-                    <h3 id="cmd-restore">git restore <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ステージ解除・変更破棄）</span></h3>
+                    <h3 id="cmd-restore">git restore <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（ステージ解除・変更破棄）</span>
+                    </h3>
                     <pre><code># ステージングだけ取り消す（編集内容は保持）
 git restore --staged &lt;ファイル名&gt;
 
 # ファイルの編集内容自体を直前コミットの状態に戻す（※元に戻せません）
 git restore &lt;ファイル名&gt;</code></pre>
 
-                    <h3 id="cmd-reset">git reset <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（コミット履歴の取り消し）</span></h3>
+                    <h3 id="cmd-reset">git reset <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（コミット履歴の取り消し）</span>
+                    </h3>
                     <pre><code># 編集内容を残したまま、直前のコミットだけ取り消す
 git reset --soft HEAD~1
 
 # コミットも編集内容も完全に1つ前の状態へ戻す（※注意）
 git reset --hard HEAD~1</code></pre>
 
-                    <h3 id="cmd-stash">git stash <span style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（作業の一時退避）</span></h3>
+                    <h3 id="cmd-stash">git stash <span
+                            style="font-weight: 300; font-size: 0.9em; color: var(--text-muted);">（作業の一時退避）</span></h3>
                     <pre><code># 未追跡ファイルも含めて退避（メモ付き）
 git stash push -u -m "作業途中のメモ"
 
@@ -275,9 +298,9 @@ git stash list
 git stash pop</code></pre>
                 </section>
 
-                <!-- SECTION 5: STAGING, GITIGNORE & PATCH -->
+                <!-- SECTION 6: STAGING, GITIGNORE & PATCH -->
                 <section id="staging-patch">
-                    <h2>5. ステージング・.gitignore・パッチ管理</h2>
+                    <h2>6. ステージング・.gitignore・パッチ管理</h2>
 
                     <h3 id="three-areas">Gitの3つの領域</h3>
                     <ul>
@@ -318,12 +341,13 @@ git diff &gt; fix.patch
 git apply fix.patch</code></pre>
                 </section>
 
-                <!-- SECTION 6: ISSUE, PR & GH CLI -->
+                <!-- SECTION 7: ISSUE, PR & GH CLI -->
                 <section id="issue-pr">
-                    <h2>6. Issue・Pull Request・GitHub CLI (gh)</h2>
+                    <h2>7. Issue・Pull Request・GitHub CLI (gh)</h2>
 
                     <h3 id="issue-link">Issue と Pull Request の紐づけ</h3>
-                    <p>PR の説明文に <code>Closes #12</code> や <code>Fixes #12</code> と書くと、その PR がマージされたタイミングで Issue #12 が自動でクローズされます。</p>
+                    <p>PR の説明文に <code>Closes #12</code> または <code>Fixes #12</code> と記載すると、マージ時に Issue #12
+                        が自動でクローズされます。</p>
 
                     <h3 id="merge-types">3つのマージ方法</h3>
                     <table>
@@ -331,24 +355,24 @@ git apply fix.patch</code></pre>
                             <tr>
                                 <th>マージ方式</th>
                                 <th>特徴</th>
-                                <th>向いている場面</th>
+                                <th>適した用途</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td><strong>Merge commit</strong></td>
                                 <td>ブランチの履歴をそのまま残して統合</td>
-                                <td>作業履歴をすべて残したいとき</td>
+                                <td>作業履歴をすべて残したい場合</td>
                             </tr>
                             <tr>
                                 <td><strong>Squash and merge</strong></td>
                                 <td>PR内の複数コミットを1つにまとめて統合</td>
-                                <td><code>main</code> の履歴をスッキリ保ちたいとき（定番）</td>
+                                <td><code>main</code> の履歴を簡潔に保ちたい場合</td>
                             </tr>
                             <tr>
                                 <td><strong>Rebase and merge</strong></td>
                                 <td>マージコミットを作らず直線的な履歴にする</td>
-                                <td>コミット粒度が綺麗に整理されているとき</td>
+                                <td>コミット粒度が整理されている場合</td>
                             </tr>
                         </tbody>
                     </table>
@@ -367,13 +391,13 @@ gh pr view --web
 gh run list --limit 5</code></pre>
                 </section>
 
-                <!-- SECTION 7: CHEATSHEET -->
+                <!-- SECTION 8: CHEATSHEET -->
                 <section id="cheatsheet">
-                    <h2>7. 逆引き早見表</h2>
+                    <h2>8. 逆引き早見表</h2>
                     <table>
                         <thead>
                             <tr>
-                                <th>やりたいこと</th>
+                                <th>目的</th>
                                 <th>コマンド</th>
                             </tr>
                         </thead>
